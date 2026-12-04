@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2
+
+- **Fix: A choice no longer carries over to the next item.** After picking an option under **Different values** or **Details only Google can hold**, the item below no longer shows the same option already picked, where it couldn't be clicked.
+
 ## 0.5.1
 
 - **Improved: Its own icon.** Contact Sync has its own icon in Home Assistant, in place of the blank placeholder.

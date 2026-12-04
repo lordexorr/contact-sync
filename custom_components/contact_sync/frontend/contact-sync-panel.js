@@ -141,23 +141,20 @@ class ContactSyncPanel extends LitElement {
 
   // A choice on the review page, saved the moment it's made. The page then shows the review as it is now.
   async _decide(kind, args) {
-    let saved = true;
     try {
       await this._call({ type: "contact_sync/decide", kind, args });
       this._showToast("Saved", false);
     } catch (err) {
-      saved = false;
       this._showToast("Couldn't save that. Try again.", true);
     }
     await this._load(true);
-    if (!saved) {
-      await this.updateComplete;
-      this._resync();
-    }
+    await this.updateComplete;
+    this._resync();
   }
 
-  // After a choice that couldn't be saved, every tick, choice and dropdown shows what's saved again. Otherwise they'd
-  // keep what was clicked, since the page drawn from the unchanged review has nothing new to set them to.
+  // After every choice, every tick, choice and dropdown shows what's saved. Otherwise they'd keep what was clicked: a
+  // choice that couldn't be saved leaves the review unchanged, with nothing new to set them to, and a decided item's
+  // buttons are drawn again for the item that takes its place, still showing the click.
   _resync() {
     for (const box of this.shadowRoot.querySelectorAll("input[data-on]")) box.checked = box.dataset.on === "1";
     for (const list of this.shadowRoot.querySelectorAll("select[data-value]")) list.value = list.dataset.value;
