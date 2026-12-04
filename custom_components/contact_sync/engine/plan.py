@@ -460,8 +460,6 @@ def _merge(key: str, members: list[Contact], picks: _Picks, names: dict, last: _
             value = _compare_key(field, c.name() if field == "name" else getattr(c, field))
             if value:
                 options.setdefault(value, {"value": value, "contacts": []})["contacts"].append(c)
-        if field == "birthday":
-            _settle_years(options)
         changed = {k for k, o in options.items() if any(last.changed(c, field, k) for c in o["contacts"])}
         chosen = _choose(f"{key}|{field}", options, picks, changed)
         if len(options) > 1:
@@ -652,7 +650,7 @@ def _compare_key(field: str, value: str) -> str:
 
 def _matches(field: str, value: str, key: str) -> bool:
     """Whether a value is the one an option's key stands for."""
-    return _same_birthday(value, key) if field == "birthday" else _compare_key(field, value) == key
+    return _compare_key(field, value) == key
 
 
 def _shown(field: str, value: str) -> str:
@@ -672,8 +670,6 @@ def _spellings(field: str, key: str, members: list[Contact]) -> dict:
                          else us_phone(x.value.strip()) if field == "phones" else x.value.strip())
                 option = options.setdefault(_exact(field, value, parts), {"value": value, "parts": parts, "contacts": []})
                 option["contacts"].append(c)
-    if field == "dates":
-        _settle_years(options)
     return options
 
 
@@ -751,24 +747,6 @@ def _address_text(parts: list[str]) -> str:
     street, city, region, postcode, country = (list(parts) + [""] * 5)[:5]
     line = " ".join(filter(None, (region, postcode)))
     return ", ".join(filter(None, (street.replace("\n", ", "), city, line, country)))
-
-
-def _same_birthday(a: str, b: str) -> bool:
-    """Whether two birthdays agree: the same day, and the same year unless one has none."""
-    if not a or not b:
-        return a == b
-    return a[-5:] == b[-5:] and (a[:4] == b[:4] or not a[0].isdigit() or not b[0].isdigit())
-
-
-def _settle_years(options: dict) -> None:
-    """A birthday without a year counts as the same as one with it, so the version with the year wins. With two
-    years for that day there's a choice to make between those, and the one without a year has no say in it."""
-    for key in [k for k in options if not k[0].isdigit()]:
-        dated = [k for k in options if k[0].isdigit() and k[-5:] == key[-5:]]
-        if dated:
-            yearless = options.pop(key)
-            if len(dated) == 1:
-                options[dated[0]]["contacts"] += yearless["contacts"]
 
 
 def _newest(contacts: list[Contact]) -> Contact:

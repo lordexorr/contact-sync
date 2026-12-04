@@ -18,7 +18,7 @@ Every account ends up with exactly the same text. Capitals and punctuation count
 |---|---|
 | Name | The same name, in its parts: prefix, first, middle, last and suffix. A sync changes a name but never removes one. |
 | Nickname, company, job title | One of each, written the same everywhere. Further companies and locations that only Google can hold are decided in the review. |
-| Birthday | The same day. A birthday with a year and one without count as the same, and the year is kept. Two different years on the same day are asked about. |
+| Birthday | The same day and year. The same day with and without a year, or with two different years, is asked about. |
 | Notes | In full, with their line breaks. |
 | Photo | The same picture. Photos are compared by what they show, so the same picture saved at another size or quality still counts as the same. It's copied at full size. |
 | Phone numbers | US numbers as **(555) 555-0123**, whether they came with +1 or a leading 1, with dots or dashes, or as ten digits with no spacing. An extension stays on the end, as "(555) 555-0123 x12". Other countries' numbers, short numbers and numbers with letters in them stay as they are. |
@@ -26,7 +26,7 @@ Every account ends up with exactly the same text. Capitals and punctuation count
 | Addresses | **A US country is removed**: US, USA, U.S.A., United States or United States of America. An address with nothing else on it keeps it, and other countries stay. The same street and ZIP count as one address however they're written, so "Street" and "St", "North" and "N", "Apartment" and "Apt", or "NY" and "New York" are one address written two ways, and the review asks which wording to keep. |
 | Websites | Compared without `http://` or `https://`, `www.`, capitals or a trailing slash. |
 | Related names | Compared without capitals or punctuation. |
-| Dates, such as an anniversary | Compared by day and month, so one with a year and one without are the same date. |
+| Dates, such as an anniversary | Compared by day and month. The same day with and without a year, or with two different years, is one date, and the review asks which way every account should write it. |
 | Labels | Each phone number, email, address, website, related name and date keeps the label most accounts give it, such as mobile or work, preferring one changed since the last sync. The labels offered are the ones iCloud and Google both have, and **Custom…** types any other, which both keep as typed. Labels other sync tools leave behind, such as "PREF", "X-Personal" or "Email", count as no label, and one typed as "Fax" becomes other fax. |
 | Order | A contact's phone numbers are listed in the same order in every account, and so are their emails, addresses, websites, related names and dates. The first in each list is the main one: Google marks it as primary and iCloud as preferred. |
 | Groups | iCloud lists and Google labels, matched by name. A group is created in any account that lacks it, and someone taken out of a group in one account is taken out everywhere. Contacts that are only in a label are added to Google's **My Contacts**, so Google Contacts lists and counts them. |

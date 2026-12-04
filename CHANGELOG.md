@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.3
+
+- **Changed: A birthday or date without a year is asked about.** When one account has a year and another has the same day without one, it's a choice under **Different values** instead of the year always being kept, so a wrong year can be removed. Picking the version without a year removes the year from every account. Until you pick, a birthday uses the version changed since the last sync.
+
 ## 0.5.2
 
 - **Fix: A choice no longer carries over to the next item.** After picking an option under **Different values** or **Details only Google can hold**, the item below no longer shows the same option already picked, where it couldn't be clicked.
